@@ -1,0 +1,10 @@
+version: 2
+
+models:      
+  - name: bronze_products
+    columns:
+      - name: id
+        tests:
+          - relationships:
+              field: product_id
+              to: ref('bronze_order')

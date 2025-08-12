@@ -1,0 +1,17 @@
+version: 2
+unit_tests:
+  - name: test_order_amount
+    model: silver_order
+    given:
+      - input: ref('bronze_order')
+        format: csv 
+        rows: |
+          id,quantity,unit_price
+          1,10,100.0
+          2,2,5.00
+    expect:
+          format: csv
+          rows: |
+            id,order_amount
+            1,1000.0
+            2,10.00

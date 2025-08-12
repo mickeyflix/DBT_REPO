@@ -1,0 +1,1 @@
+select id,created_at,title,category,ean as earn,vendor,price from {{ref("bronze_products")}}

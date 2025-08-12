@@ -1,0 +1,1 @@
+select id,created_at,name,email,city,state,zip,cast(birth_date as date),source from {{ref('bronze_users')}}

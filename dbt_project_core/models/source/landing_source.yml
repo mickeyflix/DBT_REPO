@@ -1,0 +1,56 @@
+version: 2
+sources:
+  - name: landing
+    database: |
+      {%- if target.name=='prod' -%} catalog_prod
+      {%- else -%} catalog_2
+      {%- endif -%}
+    schema: landing
+    tables:   
+      - name: orders_2
+        columns:
+          - name: id
+            tests:
+              - unique:
+                  config:
+                    severity: warn
+              - not_null:
+                  config:
+                    severity: warn
+          - name: quantity
+            tests:
+              - generic
+          - name: unit_price
+            tests:
+              - generic
+
+      - name: products
+        columns:
+          - name: id
+            tests:
+              - unique:
+                  config:
+                    severity: warn
+              - not_null:
+                  config:
+                    severity: warn
+      - name: reviews
+        columns:
+          - name: id
+            tests:
+              - unique:
+                  config:
+                    severity: warn
+              - not_null:
+                  config:
+                    severity: warn
+      - name: users
+        columns:
+          - name: id
+            tests:
+              - unique:
+                  config:
+                    severity: warn
+              - not_null:
+                  config:
+                    severity: warn
